@@ -2118,7 +2118,7 @@
 				// Directions Service GeoJSON (POST) (/v2/directions/{profile}/geojson)
 				console.log('Directions Service GeoJSON (POST) (/v2/directions/{profile}/geojson)');
 				let request = new XMLHttpRequest();
-				request.open('POST', "https://api.openrouteservice.org/v2/directions/"+profile+"/geojson");
+				request.open('POST', "https://api.heigit.org/openrouteservice/v2/directions/"+profile+"/geojson");
 				request.setRequestHeader('Accept', 'application/json, application/geo+json, application/gpx+xml, img/png; charset=utf-8');
 				request.setRequestHeader('Content-Type', 'application/json');
 				request.setRequestHeader('Authorization', apikey);
@@ -2473,7 +2473,7 @@
 				// Elevation Line Service GeoJSON (POST) (/elevation/line)
 				console.log('Elevation Line Service GeoJSON (POST) (/elevation/line)');
 				let request = new XMLHttpRequest();
-				request.open('POST', "https://api.openrouteservice.org/elevation/line");
+				request.open('POST', "https://api.heigit.org/openelevationservice/v0/line");
 				request.setRequestHeader('Accept', 'application/json, application/geo+json, application/gpx+xml, img/png; charset=utf-8');
 				request.setRequestHeader('Content-Type', 'application/json');
 				request.setRequestHeader('Authorization', apikey);
@@ -2619,7 +2619,7 @@
 			function pontKeres_geokod(pont) {
 				// Forward Geocode Service (GET) (/geocode/search)
 				console.log('Forward Geocode Service (GET) (/geocode/search)');
-				var url='https://api.openrouteservice.org/geocode/search?lang=hu-HU&api_key='+apikey+'&text='+pont.keres;
+				var url='https://api.heigit.org/pelias/v1/search?lang=hu-HU&api_key='+apikey+'&text='+pont.keres;
 				console.log(url);
 				fetch(url).then(r=>r.json()).then(d=>{
 					result = [d.features[0]]; 
@@ -2677,7 +2677,7 @@
 			function pontKeres_geokod_reverse(lon, lat, show) {
 				// Reverse Geocode Service (GET) (/geocode/reverse)
 				console.log('Reverse Geocode Service (GET) (/geocode/reverse)');
-				var url='https://api.openrouteservice.org/geocode/reverse?lang=hu-HU&api_key='+apikey+'&point.lon='+lon+'&point.lat='+lat;
+				var url='https://api.heigit.org/pelias/v1/reverse?lang=hu-HU&api_key='+apikey+'&point.lon='+lon+'&point.lat='+lat;
 				fetch(url).then(r=>r.json()).then(d=>{
 					result = '<div style="text-align: center"><b>' + d.features[0].properties.name + '</b>, ' + 
 					(d.features[0].properties.neighbourhood != null ? d.features[0].properties.neighbourhood + ', ' : '') + 
@@ -2748,7 +2748,7 @@
 			function pontKeres_geokod_ISO(pont) {
 				// Forward Geocode Service (GET) (/geocode/search)
 				console.log('Forward Geocode Service (GET) (/geocode/search)');
-				var url='https://api.openrouteservice.org/geocode/search?lang=hu-HU&api_key='+apikey+'&text='+pont.keres;
+				var url='https://api.heigit.org/pelias/v1/search?lang=hu-HU&api_key='+apikey+'&text='+pont.keres;
 				console.log(url);
 				fetch(url).then(r=>r.json()).then(d=>{
 					result = [d.features[0]]; 
@@ -2807,7 +2807,7 @@
 				// Isochrones Service (/v2/isochrones/{profile})
 				console.log('Isochrones Service (POST) (/v2/isochrones/{profile}');
 				let request = new XMLHttpRequest();
-				request.open('POST', "https://api.openrouteservice.org/v2/isochrones/"+profile);
+				request.open('POST', "https://api.heigit.org/openrouteservice/v2/isochrones/"+profile);
 				request.setRequestHeader('Accept', 'application/json, application/geo+json, application/gpx+xml, img/png; charset=utf-8');
 				request.setRequestHeader('Content-Type', 'application/json');
 				request.setRequestHeader('Authorization', apikey);
@@ -3030,7 +3030,7 @@
 				// Pois Service (/pois)
 				console.log('Pois Service (POST) (/pois)');
 				let request = new XMLHttpRequest();
-				request.open('POST', "https://api.openrouteservice.org/pois");
+				request.open('POST', "https://api.heigit.org/openpoiservice/v0/pois");
 				request.setRequestHeader('Accept', 'application/json, application/geo+json, application/gpx+xml, img/png; charset=utf-8');
 				request.setRequestHeader('Content-Type', 'application/json');
 				request.setRequestHeader('Authorization', apikey);
